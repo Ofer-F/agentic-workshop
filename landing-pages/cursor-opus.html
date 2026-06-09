@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhD-Agent — Your Multi-Agent PhD Assistant</title>
+  <meta name="description" content="A Human-in-the-Loop multi-agent AI system that helps doctoral students and researchers manage their entire PhD journey — from brainstorming to publication." />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind theme configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50:  '#f0f4fa',
+              100: '#dae3f3',
+              700: '#1b2a52',
+              800: '#13203f',
+              900: '#0b1530',
+              950: '#070d20',
+            },
+            accent: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+          },
+          keyframes: {
+            'fade-up': {
+              '0%':   { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            'float': {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%':      { transform: 'translateY(-10px)' },
+            },
+          },
+          animation: {
+            'fade-up': 'fade-up 0.7s ease-out forwards',
+            'float': 'float 6s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    /* Subtle dotted grid background for the hero */
+    .hero-grid {
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    /* Gradient text helper */
+    .text-gradient {
+      background: linear-gradient(90deg, #ffffff 0%, #93b4f5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-navy-900 antialiased">
+
+  <!-- ============================= NAVBAR ============================= -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 text-xl font-extrabold text-navy-900">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-navy-900 text-white">
+            <i class="fa-solid fa-graduation-cap text-sm"></i>
+          </span>
+          PhD-Agent
+        </a>
+
+        <!-- Desktop links -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#features" class="text-sm font-medium text-gray-600 hover:text-navy-900 transition-colors">Features</a>
+          <a href="#philosophy" class="text-sm font-medium text-gray-600 hover:text-navy-900 transition-colors">Philosophy</a>
+          <a href="#faq" class="text-sm font-medium text-gray-600 hover:text-navy-900 transition-colors">FAQ</a>
+          <a href="#waitlist" class="inline-flex items-center gap-2 rounded-lg bg-accent-500 px-4 py-2 text-sm font-semibold text-navy-950 shadow-sm hover:bg-accent-400 transition-colors">
+            Join Waitlist <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Mobile menu toggle -->
+        <button id="menu-btn" aria-label="Toggle menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-navy-900 hover:bg-gray-100 transition-colors">
+          <i id="menu-icon" class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white">
+      <div class="px-6 py-4 space-y-3">
+        <a href="#features" class="block text-sm font-medium text-gray-700 hover:text-navy-900">Features</a>
+        <a href="#philosophy" class="block text-sm font-medium text-gray-700 hover:text-navy-900">Philosophy</a>
+        <a href="#faq" class="block text-sm font-medium text-gray-700 hover:text-navy-900">FAQ</a>
+        <a href="#waitlist" class="block text-center rounded-lg bg-accent-500 px-4 py-2.5 text-sm font-semibold text-navy-950 hover:bg-accent-400">Join Waitlist</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================= HERO ============================= -->
+  <section class="relative overflow-hidden bg-navy-900 hero-grid pt-32 pb-24 lg:pt-40 lg:pb-32">
+    <!-- Decorative gradient blobs -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-navy-700/40 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-32 -left-24 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-4xl mx-auto px-6 text-center">
+      <!-- Eyebrow badge -->
+      <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-navy-100 mb-8 animate-fade-up">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent-400"></span>
+        Now in private beta · 4 specialized AI agents
+      </div>
+
+      <!-- Headline -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] animate-fade-up">
+        Your entire PhD journey,
+        <span class="text-gradient">orchestrated by AI you control.</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="mt-6 text-lg text-navy-100/80 max-w-2xl mx-auto leading-relaxed animate-fade-up">
+        PhD-Agent unites four specialized AI agents — for ideation, literature review, data analysis, and academic writing — into one seamless workspace. Strictly <span class="font-semibold text-white">Human-in-the-Loop</span>: the AI assists and drafts, while you keep absolute authorship, ethics, and original thought.
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up">
+        <a href="#waitlist" class="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-7 py-3.5 text-base font-semibold text-navy-950 shadow-lg shadow-accent-500/20 hover:bg-accent-400 hover:-translate-y-0.5 transition-all">
+          Get Early Access <i class="fa-solid fa-arrow-right text-sm"></i>
+        </a>
+        <a href="#features" class="inline-flex items-center gap-2 rounded-xl border border-white/20 px-7 py-3.5 text-base font-semibold text-white hover:bg-white/5 transition-colors">
+          Explore the agents
+        </a>
+      </div>
+
+      <!-- Trust line -->
+      <p class="mt-8 text-sm text-navy-100/60 animate-fade-up">
+        <i class="fa-solid fa-shield-halved mr-1.5 text-accent-400"></i>
+        Built for academic integrity — no ghostwriting, no hallucinated citations.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================= FEATURES / THE AGENTS ============================= -->
+  <section id="features" class="bg-gray-50 py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+      <!-- Section header -->
+      <div class="max-w-2xl mx-auto text-center mb-14">
+        <span class="text-sm font-semibold uppercase tracking-wider text-accent-600">The Agents</span>
+        <h2 class="mt-3 text-3xl lg:text-4xl font-extrabold tracking-tight text-navy-900">
+          Four experts. One research workspace.
+        </h2>
+        <p class="mt-4 text-lg text-gray-600">
+          Each agent is purpose-built for a stage of your doctoral work — and every one of them defers to you.
+        </p>
+      </div>
+
+      <!-- Agents grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- The Ideator -->
+        <article class="group rounded-2xl bg-white p-7 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-navy-50 text-navy-700 text-xl group-hover:bg-navy-900 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-navy-900">🧠 The Ideator</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600">
+            Surfaces unexplored research gaps and sharpens your questions. It maps the landscape so you can plant your flag where it matters most.
+          </p>
+        </article>
+
+        <!-- The Librarian -->
+        <article class="group rounded-2xl bg-white p-7 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-navy-50 text-navy-700 text-xl group-hover:bg-navy-900 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-navy-900">📚 The Librarian</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600">
+            RAG-based literature review grounded in real sources. Synthesizes papers, traces lineage, and cites only what it can verify — never invented.
+          </p>
+        </article>
+
+        <!-- The Analyst -->
+        <article class="group rounded-2xl bg-white p-7 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-navy-50 text-navy-700 text-xl group-hover:bg-navy-900 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-chart-column"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-navy-900">📊 The Analyst</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600">
+            Processes datasets and executes code to test your hypotheses. Reproducible pipelines, transparent methods, results you can defend.
+          </p>
+        </article>
+
+        <!-- The Writer -->
+        <article class="group rounded-2xl bg-white p-7 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-navy-50 text-navy-700 text-xl group-hover:bg-navy-900 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-pen-nib"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-navy-900">✍️ The Writer</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600">
+            Drafts and edits in your voice and your field's conventions. Structure, clarity, and flow — while every claim stays yours to approve.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= HUMAN-IN-THE-LOOP / PHILOSOPHY ============================= -->
+  <section id="philosophy" class="bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Copy -->
+        <div>
+          <span class="text-sm font-semibold uppercase tracking-wider text-accent-600">Our Philosophy</span>
+          <h2 class="mt-3 text-3xl lg:text-4xl font-extrabold tracking-tight text-navy-900 leading-tight">
+            The AI assists. <br class="hidden sm:block" />The researcher drives the science.
+          </h2>
+          <p class="mt-5 text-lg text-gray-600 leading-relaxed">
+            PhD-Agent is built on a strict <span class="font-semibold text-navy-900">Human-in-the-Loop</span> principle. Every suggestion, citation, and draft passes through your judgment before it becomes part of your work. The technology amplifies your thinking — it never replaces it.
+          </p>
+
+          <!-- Pillars -->
+          <ul class="mt-8 space-y-5">
+            <li class="flex items-start gap-4">
+              <span class="mt-0.5 inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-lg bg-navy-50 text-navy-700">
+                <i class="fa-solid fa-circle-check"></i>
+              </span>
+              <div>
+                <h4 class="font-semibold text-navy-900">You stay the author</h4>
+                <p class="text-sm text-gray-600 mt-1">Original thought and intellectual ownership remain entirely with you. The AI is a collaborator, not a substitute.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="mt-0.5 inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-lg bg-navy-50 text-navy-700">
+                <i class="fa-solid fa-shield-halved"></i>
+              </span>
+              <div>
+                <h4 class="font-semibold text-navy-900">Hallucination guardrails</h4>
+                <p class="text-sm text-gray-600 mt-1">Claims are grounded in retrievable sources and flagged for verification — so you never cite something that doesn't exist.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="mt-0.5 inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-lg bg-navy-50 text-navy-700">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </span>
+              <div>
+                <h4 class="font-semibold text-navy-900">Academic integrity by design</h4>
+                <p class="text-sm text-gray-600 mt-1">Transparent provenance and an auditable trail of every AI contribution keep your work ethical and defensible.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Visual card -->
+        <div class="relative">
+          <div class="absolute inset-0 bg-navy-900 rounded-3xl rotate-3 opacity-5"></div>
+          <div class="relative rounded-3xl bg-navy-900 p-8 lg:p-10 text-white shadow-xl">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-500 text-navy-950">
+                <i class="fa-solid fa-user-shield"></i>
+              </span>
+              <span class="text-sm font-semibold uppercase tracking-wider text-navy-100">You're in control</span>
+            </div>
+
+            <blockquote class="text-xl font-medium leading-relaxed">
+              "Every agent stops and waits for your review. Approve, edit, or reject — nothing reaches your dissertation without your explicit sign-off."
+            </blockquote>
+
+            <!-- Mini workflow -->
+            <div class="mt-8 space-y-3">
+              <div class="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 px-4 py-3">
+                <i class="fa-solid fa-robot text-accent-400"></i>
+                <span class="text-sm text-navy-100">Agent proposes a draft or analysis</span>
+              </div>
+              <div class="flex justify-center text-navy-100/40">
+                <i class="fa-solid fa-arrow-down"></i>
+              </div>
+              <div class="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 px-4 py-3">
+                <i class="fa-solid fa-user-pen text-accent-400"></i>
+                <span class="text-sm text-navy-100">You review, refine, and decide</span>
+              </div>
+              <div class="flex justify-center text-navy-100/40">
+                <i class="fa-solid fa-arrow-down"></i>
+              </div>
+              <div class="flex items-center gap-3 rounded-xl bg-accent-500/15 border border-accent-500/30 px-4 py-3">
+                <i class="fa-solid fa-circle-check text-accent-400"></i>
+                <span class="text-sm font-medium text-white">Your approved work moves forward</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= FAQ ============================= -->
+  <section id="faq" class="bg-gray-50 py-20 lg:py-28">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="text-sm font-semibold uppercase tracking-wider text-accent-600">FAQ</span>
+        <h2 class="mt-3 text-3xl lg:text-4xl font-extrabold tracking-tight text-navy-900">
+          Questions, answered.
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Each FAQ uses native <details> for accessible, JS-free accordions -->
+        <details class="group rounded-2xl bg-white border border-gray-100 p-6 shadow-sm">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-navy-900">
+            Will using PhD-Agent count as plagiarism or academic dishonesty?
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-4 text-sm text-gray-600 leading-relaxed">
+            No. PhD-Agent is a Human-in-the-Loop assistant: it drafts and analyzes, but you author, verify, and approve everything. It maintains a transparent record of AI contributions so you can disclose usage in line with your institution's policies.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl bg-white border border-gray-100 p-6 shadow-sm">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-navy-900">
+            How does it prevent hallucinated citations?
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-4 text-sm text-gray-600 leading-relaxed">
+            The Librarian uses retrieval-augmented generation (RAG) grounded in real, indexed sources. Every citation links back to a verifiable document, and unverified claims are flagged for your review before inclusion.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl bg-white border border-gray-100 p-6 shadow-sm">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-navy-900">
+            Which disciplines and citation styles are supported?
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-4 text-sm text-gray-600 leading-relaxed">
+            PhD-Agent is field-agnostic and adapts to your domain's conventions, including APA, MLA, Chicago, IEEE, and more. The Writer matches your discipline's structure and tone.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl bg-white border border-gray-100 p-6 shadow-sm">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-navy-900">
+            Is my research data kept private?
+            <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-4 text-sm text-gray-600 leading-relaxed">
+            Yes. Your data and unpublished work remain confidential and are never used to train shared models. You retain full ownership of everything you create.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= WAITLIST CTA ============================= -->
+  <section id="waitlist" class="bg-navy-900 py-20 lg:py-28">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+        Be first to research with PhD-Agent.
+      </h2>
+      <p class="mt-4 text-lg text-navy-100/80">
+        Join the waitlist for early access. No spam — just an invitation when your spot opens.
+      </p>
+
+      <!-- Waitlist form (front-end only) -->
+      <form class="mt-8 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="return false;">
+        <label for="email" class="sr-only">Email address</label>
+        <input
+          id="email"
+          type="email"
+          required
+          placeholder="you@university.edu"
+          class="flex-1 rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-white placeholder-navy-100/50 focus:outline-none focus:ring-2 focus:ring-accent-400 focus:border-transparent"
+        />
+        <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-6 py-3 font-semibold text-navy-950 shadow-lg shadow-accent-500/20 hover:bg-accent-400 transition-colors">
+          Join Waitlist
+        </button>
+      </form>
+      <p class="mt-3 text-xs text-navy-100/50">By joining, you agree to our Privacy Policy and Terms.</p>
+    </div>
+  </section>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="bg-navy-950 text-navy-100/70 py-10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+
+      <!-- Logo + copyright -->
+      <div class="flex items-center gap-2 text-white font-extrabold">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/10">
+          <i class="fa-solid fa-graduation-cap text-xs"></i>
+        </span>
+        PhD-Agent
+      </div>
+
+      <p class="text-sm text-navy-100/50 order-last sm:order-none">
+        &copy; <span id="year"></span> PhD-Agent. All rights reserved.
+      </p>
+
+      <!-- Links -->
+      <div class="flex items-center gap-6 text-sm">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================= MINIMAL JS (mobile menu + year) ============================= -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const menuIcon = document.getElementById('menu-icon');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.classList.toggle('fa-bars', isOpen);
+      menuIcon.classList.toggle('fa-xmark', !isOpen);
+    });
+
+    // Close mobile menu when a link is tapped
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.add('fa-bars');
+        menuIcon.classList.remove('fa-xmark');
+      });
+    });
+
+    // Auto-update footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhD-Agent | Your Multi-Agent PhD Assistant</title>
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+    <!-- Navbar -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-xl font-semibold text-indigo-700">PhD-Agent</a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-indigo-700">Features</a>
+                <a href="#" class="hover:text-indigo-700">Philosophy</a>
+                <a href="#" class="hover:text-indigo-700">FAQ</a>
+            </nav>
+            <a href="#" class="hidden md:block bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700">Join Waitlist</a>
+            <button id="menu-button" class="md:hidden text-indigo-700">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden p-4">
+            <a href="#" class="block py-2 hover:text-indigo-700">Features</a>
+            <a href="#" class="block py-2 hover:text-indigo-700">Philosophy</a>
+            <a href="#" class="block py-2 hover:text-indigo-700">FAQ</a>
+            <a href="#" class="block py-2 bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700">Join Waitlist</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-white py-20">
+        <div class="container mx-auto text-center px-4">
+            <h1 class="text-4xl font-bold text-indigo-700 mb-4">Revolutionize Your PhD Journey</h1>
+            <p class="text-lg text-gray-700 mb-6">Introducing an AI-driven assistant with a human-in-the-loop approach to aid brainstorming, literature review, data analysis, and academic writing.</p>
+            <a href="#" class="bg-indigo-600 text-white py-3 px-6 rounded hover:bg-indigo-700">Get Early Access</a>
+        </div>
+    </section>
+
+    <!-- The Agents (Features Grid) -->
+    <section class="bg-gray-50 py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-indigo-700 mb-12">Meet Our AI Agents</h2>
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Brainstorming Agent -->
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <i class="fas fa-brain text-indigo-600 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-xl mb-2">The Ideator</h3>
+                    <p class="text-gray-600">Finding research gaps and new ideas to explore.</p>
+                </div>
+                <!-- Literature Review Agent -->
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <i class="fas fa-book text-indigo-600 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-xl mb-2">The Librarian</h3>
+                    <p class="text-gray-600">RAG-based literature review for comprehensive insights.</p>
+                </div>
+                <!-- Data Analysis Agent -->
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <i class="fas fa-chart-bar text-indigo-600 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-xl mb-2">The Analyst</h3>
+                    <p class="text-gray-600">Data processing & code execution with precision.</p>
+                </div>
+                <!-- Academic Writing Agent -->
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <i class="fas fa-pen-alt text-indigo-600 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-xl mb-2">The Writer</h3>
+                    <p class="text-gray-600">Academic drafting & editing with ease.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Human-in-the-Loop Section -->
+    <section class="bg-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-6">Empowering Researchers, Preserving Integrity</h2>
+            <p class="text-lg text-gray-700 max-w-2xl mx-auto">Our AI system ensures that you are in control. By keeping the human in the loop, we prevent hallucinations and maintain academic integrity, letting you focus on original thought and ethical research.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto text-center px-4">
+            <p>&copy; 2023 PhD-Agent. All rights reserved.</p>
+            <div class="space-x-4 mt-2">
+                <a href="#" class="hover:text-indigo-400">Privacy Policy</a>
+                <a href="#" class="hover:text-indigo-400">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for mobile menu toggle -->
+    <script>
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+
+</html>

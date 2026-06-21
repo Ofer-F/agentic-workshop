@@ -1,0 +1,14 @@
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# generated agent output
+coResearcher/workspace/
+PhD-researcher-agent/workspace/

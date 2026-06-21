@@ -1,0 +1,13 @@
+openai>=2.0,<3
+python-dotenv>=1.0
+
+# Web UI
+flask>=3.0
+
+# Research skills: discovery, fetching, and analysis
+arxiv>=2.1
+ddgs>=6.0
+requests>=2.31
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
